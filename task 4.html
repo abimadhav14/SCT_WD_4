@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlowTasks | To-Do App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      --glass: rgba(255, 255, 255, 0.15);
+      --blur: 10px;
+      --white: #ffffff;
+      --light: #f8f8f8;
+      --accent: #6c63ff;
+      --text: #2e2e2e;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 450px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.4);
+      color: #333;
+      font-size: 1rem;
+    }
+
+    input[type="text"]::placeholder {
+      color: #555;
+    }
+
+    button {
+      padding: 0.75rem 1.2rem;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 10px #6c63ff80;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #5846e5;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    li.done {
+      background: rgba(200, 255, 200, 0.3);
+      text-decoration: line-through;
+      color: #555;
+    }
+
+    li span {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ff4d6d;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      color: #ff1a3c;
+      transform: scale(1.2);
+    }
+
+    .summary {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      button {
+        padding: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🌟 GlowTasks</h1>
+
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="Add something awesome..." />
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <ul id="taskList"></ul>
+  <div class="summary" id="taskSummary">No tasks yet ✨</div>
+</div>
+
+<script>
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${text}</span>
+      <button class="delete-btn">✖</button>
+    `;
+
+    li.querySelector('span').onclick = () => {
+      li.classList.toggle('done');
+      updateSummary();
+    };
+
+    li.querySelector('.delete-btn').onclick = () => {
+      li.remove();
+      updateSummary();
+    };
+
+    document.getElementById('taskList').appendChild(li);
+    input.value = '';
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const total = document.querySelectorAll('li').length;
+    const done = document.querySelectorAll('li.done').length;
+    const summary = document.getElementById('taskSummary');
+
+    if (total === 0) {
+      summary.textContent = 'No tasks yet ✨';
+    } else if (done === total) {
+      summary.textContent = `🎉 All ${total} tasks complete!`;
+    } else {
+      summary.textContent = `⏳ ${total - done} of ${total} tasks remaining`;
+    }
+  }
+
+  document.getElementById("taskInput").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") addTask();
+  });
+</script>
+
+</body>
+</html>
